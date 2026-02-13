@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Angel(Naomi obv)❤️</title> 
+  <style>
+    :root{
+      --wine:#5b1b2a; --rose:#e9b7c7; --paper:#fff8ef; --ink:#2b1a1a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; font-family: Georgia, serif; color:var(--ink);
+      background: radial-gradient(1200px 600px at 10% 10%, #fff, #f6d7e1 60%, #e6b6c7);
+    }
+    .center{display:flex; align-items:center; justify-content:center}
+
+    /* Password Gate */
+    #gate{min-height:100vh; background:linear-gradient(135deg,#2b0f18,#7a2436); color:#fff}
+    .gate-card{background:rgba(255,255,255,.1); padding:36px; border-radius:18px; width:340px; text-align:center}
+    .gate-card input{width:100%; padding:12px; border-radius:10px; border:none}
+    .gate-card button{margin-top:12px; padding:10px 16px; border-radius:10px; border:none; cursor:pointer}
+    .hint{opacity:.8; font-size:13px}
+
+    /* Music Gate */
+    #musicGate{display:none; min-height:100vh; text-align:center}
+    .music-card{background:rgba(255,255,255,.85); padding:40px; border-radius:20px; max-width:420px}
+    .music-card p.note{font-size:14px; color:#7a2436; font-style:italic; margin-top:20px;}
+
+    /* Main */
+    #main{display:none; padding:50px 20px}
+    header{text-align:center; margin-bottom:40px}
+
+    /* Envelopes */
+    .envelopes{display:flex; gap:30px; justify-content:center; flex-wrap:wrap}
+    .env{
+      width:220px; height:150px; position:relative; cursor:pointer;
+      background:#f6e2c8; border-radius:6px;
+      box-shadow:0 15px 35px rgba(0,0,0,.25);
+      display:flex; align-items:center; justify-content:center;
+      font-style:italic;
+    }
+    .env::before{
+      content:""; position:absolute; top:0; left:0; right:0; height:60%;
+      background:#e4c3a1;
+      clip-path:polygon(0 0,100% 0,50% 65%);
+    }
+    .env span{position:relative; z-index:2}
+    .locked{opacity:.4; cursor:not-allowed}
+
+    /* Modal */
+    .modal{display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); align-items:center; justify-content:center}
+    .paper{background:var(--paper); padding:30px; max-width:700px; border-radius:16px; max-height:80vh; overflow-y:auto}
+    .close{float:right; cursor:pointer}
+
+    .gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; justify-items:center}
+    .gallery img{width:100%; border-radius:12px}
+  </style>
+</head>
+<body>
+
+<!-- PASSWORD -->
+<section id="gate" class="center">
+  <div class="gate-card">
+    <h1>For My Angel</h1>
+    <p>Enter the password 💌</p>
+    <input id="pw" type="password" />
+    <p class="hint">Hint: Your name on your pink nursing certificate ❤️</p>
+    <button onclick="unlock()">Open</button>
+  </div>
+</section>
+
+<!-- MUSIC STEP -->
+<section id="musicGate" class="center">
+  <div class="music-card">
+    <h2>Before you read…</h2>
+    <p class="note">You can click the spotify thing but its best if you play it yourself i couldnt get it to work properly and im VERRRY sorry about the weird white noise thats gonna play so please just play the song yourself but the white noise will still play so maybe just play the song afterwards:( </p>
+    <iframe id="spotify" style="border-radius:12px" 
+            src="https://open.spotify.com/embed/track/1RMJOxR6GRPsBHL8qeC2ux?utm_source=generator" 
+            width="300" height="80" frameborder="0" 
+            allow="encrypted-media; clipboard-write; fullscreen; picture-in-picture">
+    </iframe>
+    <br>
+    <button onclick="enterLetters()">Continue 💌</button>
+  </div>
+</section>
+
+<!-- LETTERS -->
+<section id="main">
+  <header>
+    <h2>Hey my angel</h2>
+    <p></p>
+  </header>
+
+  <div class="envelopes">
+    <div class="env" id="env1" onclick="openLetter(1)"><span>Serenade</span></div>
+    <div class="env locked" id="env2" onclick="openLetter(2)"><span>I pray whe get infinitely more moments like these 🔒</span></div>
+    <div class="env locked" id="env3" onclick="openLetter(3)"><span>A lil more serenade for my one and only love 🔒</span></div>
+  </div>
+</section>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+  <div class="paper">
+    <span class="close" onclick="closeModal()">✕</span>
+    <div id="content"></div>
+  </div>
+</div>
+
+<script>
+  const PASSWORD = "Naomi Victoria B.Bluff";
+  let unlocked = 1;
+
+  // Rustle sound effect only
+  const rustle = new Audio('https://assets.mixkit.co/active_storage/sfx/2404/2404-preview.mp3');
+  rustle.autoplay = false;
+  rustle.loop = false;
+
+  // SAFETY: Mute all other audio elements automatically
+  window.addEventListener('DOMContentLoaded', () => {
+    // Prevent iframe white noise
+    const iframe = document.getElementById('spotify');
+    iframe.src = iframe.src;
+
+    const audios = document.querySelectorAll('audio');
+    audios.forEach(a => {
+      if(a !== rustle){
+        a.pause();
+        a.currentTime = 0;
+        a.muted = true;
+      }
+    });
+  });
+
+  function unlock(){
+    if(document.getElementById('pw').value === PASSWORD){
+      document.getElementById('gate').style.display='none';
+      document.getElementById('musicGate').style.display='flex';
+    } else alert('Try again ❤️');
+  }
+
+  function enterLetters(){
+    document.getElementById('musicGate').style.display='none';
+    document.getElementById('main').style.display='block';
+  }
+
+  function openLetter(n){
+    if(n !== unlocked) return;
+    rustle.currentTime = 0;
+    rustle.play();
+
+    const c = document.getElementById('content');
+    if(n===1) c.innerHTML = `<h3> Serenade </h3><p>Hey my absolutely wonderful girlfriend thank you for being my valentine and for loving me SOOOOOO SOOOOO MUCH. I appreciate all you've done for me and i love you with my whole heart. Uhhhh im sorry the site is lowky bumz but this is a learning experience and the next one i make for you will be much better. I hope that our love will be everlasting and if God sees fit we even get married so i can treat you like the queen you are for literaly EVERRRRRR. Anyways i wish you the best in every aspect of your life and again I love you truly and wholeheartedly. Enjoy your day my ABSOLUTE love <3 (was supposed to be a heart)</p>`;
+    if(n===2) c.innerHTML = `<h3>I pray whe get infinitely more moments like these</h3><div class='gallery'>
+      <img src='WhatsApp Image 2026-02-13 at 1.46.57 PM (4).jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.46.57 PM (3).jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.46.57 PM (2).jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.46.57 PM (1).jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.46.57 PM.jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.44.13 PM.jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.43.54 PM (1).jpeg'>
+      <img src='WhatsApp Image 2026-02-13 at 1.43.54 PM.jpeg'>
+    </div>`;
+    if(n===3) c.innerHTML = `<h3>A lil more serenade for my one and only love</h3><p>I truly love you with all my being Naomi i know we're going through a lot and we probably will go through a lot more in the future, but our love will always be true and we'll overcome every obstacle in our way in time through our faith and love MMMMMMMWWWWWWAAAAAAAAAAAAHHHHHHHHHHHHH my wife</p>`;
+
+    document.getElementById('modal').style.display='flex';
+  }
+
+  function closeModal(){
+    document.getElementById('modal').style.display='none';
+    if(unlocked < 3){
+      unlocked++;
+      const nextEnv = document.getElementById('env'+unlocked);
+      nextEnv.classList.remove('locked');
+      const labels = ["Serenade", "I pray whe get infinitely more moments like these", "A lil more serenade for my one and only love"];
+      nextEnv.querySelector('span').textContent = labels[unlocked-1];
+    }
+  }
+</script>
+</body>
+</html>
